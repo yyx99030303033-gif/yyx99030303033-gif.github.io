@@ -8,3 +8,5 @@ handbook-extracted.txt
 player-cover-*.json
 *.zip
 .DS_Store
+
+.playwright-cli/

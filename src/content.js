@@ -13,7 +13,7 @@ export const profile = {
     { label: '抖音', url: 'https://v.douyin.com/s065aETs_2c/' },
   ],
 }
-export const impact = [ { value: '6,000+', label: '新增粉丝' }, { value: '41,685', label: '作品获赞' }, { value: '800,000+', label: '作品播放量' }, { value: '3,500+', label: 'Prompt 转发量' } ]
+export const impact = [ { value: '6,000+', label: '新增粉丝' }, { value: '41,685', label: '作品获赞' }, { value: '900,000+', label: '作品播放量' }, { value: '4,000+', label: 'Prompt 转发量' } ]
 export const games = [
   {
     "title": "VELORA — 雨夜粉紫超跑",
@@ -183,7 +183,7 @@ export const games = [
 export const creativeWorks = [
   { title: '悉尼蓝花楹', description: '以悉尼蓝花楹街角为主题的三维微缩景观，将奶油色转角建筑、紫色花树、长椅与街边陈设融入同一场景，探索日夜光照下的色彩层次与空间氛围。', displayUrl: 'https://v.douyin.com/MBeYNPJtVAY/', displayLabel: '看抖音视频', images: [{src:'/images/sydney-jacaranda/night-overview.png',label:'夜景全貌'}, {src:'/images/sydney-jacaranda/warm-daylight.png',label:'暖光街角'}, {src:'/images/sydney-jacaranda/daylight.png',label:'日景全貌'}, {src:'/images/sydney-jacaranda/harbour.png',label:'海港画面'}, {src:'/images/sydney-jacaranda/bench.png',label:'街角长椅与陈设'}] },
   { title: '樱花河畔', description: '以樱花落下的河畔为主题，结合沿岸花树、暖光灯笼、木桥与小船，营造静谧的春夜氛围，并以春日明信片呈现场景中的留念细节。', displayUrl: 'https://www.xiaohongshu.com/discovery/item/6ae7117a0000000026024ba8?source=webshare&xhsshare=pc_web&xsec_token=ABtJGx8dT4cBJlVRwwdUTUCvj8c3jwpH-PExAuIHLtGPg=&xsec_source=pc_share', displayLabel: '看小红书笔记', images: [{src:'/images/sakura-riverside/overview.png',label:'河畔夜景'}, {src:'/images/sakura-riverside/boat.png',label:'樱花与小船'}, {src:'/images/sakura-riverside/postcard.png',label:'春日明信片'}] },
-  { title: '伦敦秋雨', description: '以伦敦秋日街角为主题的三维微缩场景，将金色银杏、街角咖啡馆、红色双层巴士与电话亭融入同一画面，通过日景、黄昏和夜景的光照变化，呈现落叶环绕的城市氛围。', images: [{src:'/images/london-autumn/night.png',label:'秋夜街角'}, {src:'/images/london-autumn/golden-hour.png',label:'黄昏暖光'}, {src:'/images/london-autumn/daylight.png',label:'日景全貌'}] },
+  { title: '伦敦秋雨', description: '围绕伦敦秋日街角，以金色银杏、咖啡馆、红色双层巴士和湿地反射构建微缩场景。日景、黄昏与雨夜呈现不同光照氛围，并通过咖啡菜单、白日梦、伦敦画框和纪念票延伸街角互动。', images: [{"src": "/images/london-autumn/night-v2.webp", "label": "秋夜街角"}, {"src": "/images/london-autumn/golden-hour-v2.webp", "label": "黄昏暖光"}, {"src": "/images/london-autumn/daylight-v2.webp", "label": "日景全貌"}, {"src": "/images/london-autumn/cafe-seats.webp", "label": "咖啡馆近景"}, {"src": "/images/london-autumn/daydream.webp", "label": "互动 · 草地白日梦"}, {"src": "/images/london-autumn/cafe-menu.webp", "label": "互动 · 咖啡馆菜单"}, {"src": "/images/london-autumn/london-painting.webp", "label": "互动 · 伦敦画框"}, {"src": "/images/london-autumn/keepsake.webp", "label": "互动 · 秋日纪念票"}] },
   { title: '京都雪庭', description: '以冬日京都庭院为主题，将覆雪树木、日式木屋、露天汤池与室内炉火融入微缩场景，通过清晨、暮色与雪夜的光照变化，呈现冷暖交织的冬日氛围。', displayUrl: 'https://www.xiaohongshu.com/discovery/item/6ada13660000000031027182?source=webshare&xhsshare=pc_web&xsec_token=ABRcd8FrkUmI_j73XnHmgSwEO-iQf9EyWjHv_i38qLC5M=&xsec_source=pc_share', displayLabel: '看小红书笔记', images: [{src:'/images/kyoto-snow/night.png',label:'雪夜全景'}, {src:'/images/kyoto-snow/dusk.png',label:'暮色雪庭'}, {src:'/images/kyoto-snow/morning.png',label:'清晨雪庭'}, {src:'/images/kyoto-snow/interior.png',label:'炉火与室内细节'}] },
   { title: '蓝花楹车站', description: '以蓝花楹树下的车站为主题，结合紫色巴士、候车亭、花卉与街边陈设，呈现晴日、晚霞与花夜的场景氛围，并展示候车杂志与花瓣车票细节。', displayUrl: 'https://v.douyin.com/J2byH3CcV64/', displayLabel: '看抖音视频', images: [{src:'/images/jacaranda-station/night.png',label:'花夜车站'}, {src:'/images/jacaranda-station/dusk.png',label:'晚霞车站'}, {src:'/images/jacaranda-station/day.png',label:'晴日车站'}, {src:'/images/jacaranda-station/bench.png',label:'候车亭与杂志'}, {src:'/images/jacaranda-station/ticket.png',label:'花瓣车票'}] },
   { title: '魁地奇球场', description: '以魁地奇比赛为灵感的像素风微缩场景，将城堡、看台、环形球门与飞行队员融入等距构图，展示晴天、雨天与雪天三种不同天气氛围。', displayUrl: 'https://www.xiaohongshu.com/discovery/item/6ae8ac1800000000340038ac?source=webshare&xhsshare=pc_web&xsec_token=ABVFYq6NTZEhEWCfPLQMAkXFzJnE5tKUjNFIkpJhP4Z4I=&xsec_source=pc_share', displayLabel: '看小红书笔记', images: [{src:'/images/quidditch/clear.png',label:'晴天球场'}, {src:'/images/quidditch/rain.png',label:'雨天球场'}, {src:'/images/quidditch/snow.png',label:'雪天球场'}] },
@@ -245,4 +245,5 @@ export const industrialWorks = [
 ]
 
 export const creatureWorks = [{ title: '倒生者', description: '以异生物观察室为主题的三维交互展示作品，通过标本全貌、头部与底层结构观察，以及行走状态展示，探索暗色场景氛围、生物造型与观察界面的结合。', displayUrl: 'https://v.douyin.com/uhQeo96xwIs/', displayLabel: '看抖音视频', images: [{src:'/images/reverse-molter/specimen.png',label:'完整标本'}, {src:'/images/reverse-molter/head.png',label:'头部细节'}, {src:'/images/reverse-molter/base.png',label:'底层结构'}, {src:'/images/reverse-molter/walking.png',label:'行走状态'}] }]
+
 

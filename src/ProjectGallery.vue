@@ -1,8 +1,8 @@
 <script setup>
-import { ref, computed, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount, nextTick } from 'vue'
 import previews from './game-previews.json'
 const props=defineProps({images:{type:Array,required:true},title:String})
-const selected=ref(0),dialog=ref(null)
+const selected=ref(0),dialog=ref(null),dialogOpen=ref(false)
 const order=ref(props.images.map((_,i)=>i)),drag=ref(null),flung=ref(null)
 const cards=computed(()=>order.value.map((index,slot)=>({index,slot,image:props.images[index]})))
 
@@ -15,7 +15,7 @@ const move=e=>{if(!drag.value)return;drag.value.dx=e.clientX-drag.value.x}
 const up=()=>{if(!drag.value)return;const dx=drag.value.dx;drag.value=null;if(Math.abs(dx)>55)next(Math.sign(dx));else if(Math.abs(dx)<8)open(order.value[0])}
 const cardStyle=card=>({'--slot':card.slot,'--offset':card.slot===0&&drag.value?drag.value.dx+'px':'0px','--throw':throwDirection.value,'--drag-rotate':card.slot===0&&drag.value?drag.value.dx/22+'deg':'0deg'})
 onBeforeUnmount(()=>clearTimeout(timer))
-const open=i=>{selected.value=i;dialog.value.showModal()}
+const open=async i=>{selected.value=i;dialogOpen.value=true;await nextTick();dialog.value.showModal()}
 const close=()=>dialog.value.close()
 const change=direction=>selected.value=(selected.value+direction+props.images.length)%props.images.length
 </script>
@@ -28,7 +28,7 @@ const change=direction=>selected.value=(selected.value+direction+props.images.le
         <span class="fan-card-label"><span>{{card.image.label}}</span><small>{{String(card.index+1).padStart(2,'0')}} / {{String(images.length).padStart(2,'0')}}</small></span>
       </button>
     </div>
-    <dialog ref="dialog" class="gallery-dialog gameplay-lightbox" @click="($event.target===dialog)&&close()" @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)"><div class="gallery-dialog-inner"><div class="gallery-dialog-head"><div><small>PROJECT GALLERY</small><span>{{title}} · {{images[selected].label}}</span></div><button @click="close" aria-label="关闭图片">关闭 ×</button></div><Transition name="shot-change" mode="out-in"><img :key="selected" :src="images[selected].src" :alt="`${title} · ${images[selected].label}`"></Transition><div class="lightbox-timeline" role="group" aria-label="选择展示画面"><button v-for="(image,i) in images" :key="image.src" :aria-pressed="selected===i" @click="selected=i">{{image.label.replace('实机 · ','')}}</button></div><div class="gallery-controls"><button @click="change(-1)" aria-label="上一张图片">上一张</button><span>{{selected+1}} / {{images.length}} · 可用键盘方向键切换</span><button @click="change(1)" aria-label="下一张图片">下一张</button></div></div></dialog>
+    <dialog ref="dialog" class="gallery-dialog gameplay-lightbox" @close="dialogOpen=false" @click="($event.target===dialog)&&close()" @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)"><div v-if="dialogOpen" class="gallery-dialog-inner"><div class="gallery-dialog-head"><div><small>PROJECT GALLERY</small><span>{{title}} · {{images[selected].label}}</span></div><button @click="close" aria-label="关闭图片">关闭 ×</button></div><Transition name="shot-change" mode="out-in"><img :key="selected" :src="images[selected].src" :alt="`${title} · ${images[selected].label}`"></Transition><div class="lightbox-timeline" role="group" aria-label="选择展示画面"><button v-for="(image,i) in images" :key="image.src" :aria-pressed="selected===i" @click="selected=i">{{image.label.replace('实机 · ','')}}</button></div><div class="gallery-controls"><button @click="change(-1)" aria-label="上一张图片">上一张</button><span>{{selected+1}} / {{images.length}} · 可用键盘方向键切换</span><button @click="change(1)" aria-label="下一张图片">下一张</button></div></div></dialog>
   </div>
 </template>
 

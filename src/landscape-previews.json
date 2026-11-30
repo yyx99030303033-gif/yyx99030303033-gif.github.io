@@ -1,0 +1,142 @@
+{
+  "/images/sydney-jacaranda/night-overview.png": {
+    "display": "/images/landscape-previews/00-display.webp",
+    "thumb": "/images/landscape-previews/00-thumb.webp"
+  },
+  "/images/sydney-jacaranda/warm-daylight.png": {
+    "display": "/images/landscape-previews/01-display.webp",
+    "thumb": "/images/landscape-previews/01-thumb.webp"
+  },
+  "/images/sydney-jacaranda/daylight.png": {
+    "display": "/images/landscape-previews/02-display.webp",
+    "thumb": "/images/landscape-previews/02-thumb.webp"
+  },
+  "/images/sydney-jacaranda/harbour.png": {
+    "display": "/images/landscape-previews/03-display.webp",
+    "thumb": "/images/landscape-previews/03-thumb.webp"
+  },
+  "/images/sydney-jacaranda/bench.png": {
+    "display": "/images/landscape-previews/04-display.webp",
+    "thumb": "/images/landscape-previews/04-thumb.webp"
+  },
+  "/images/sakura-riverside/overview.png": {
+    "display": "/images/landscape-previews/05-display.webp",
+    "thumb": "/images/landscape-previews/05-thumb.webp"
+  },
+  "/images/sakura-riverside/boat.png": {
+    "display": "/images/landscape-previews/06-display.webp",
+    "thumb": "/images/landscape-previews/06-thumb.webp"
+  },
+  "/images/sakura-riverside/postcard.png": {
+    "display": "/images/landscape-previews/07-display.webp",
+    "thumb": "/images/landscape-previews/07-thumb.webp"
+  },
+  "/images/london-autumn/night-v2.webp": {
+    "display": "/images/landscape-previews/08-display.webp",
+    "thumb": "/images/landscape-previews/08-thumb.webp"
+  },
+  "/images/london-autumn/golden-hour-v2.webp": {
+    "display": "/images/landscape-previews/09-display.webp",
+    "thumb": "/images/landscape-previews/09-thumb.webp"
+  },
+  "/images/london-autumn/daylight-v2.webp": {
+    "display": "/images/landscape-previews/10-display.webp",
+    "thumb": "/images/landscape-previews/10-thumb.webp"
+  },
+  "/images/london-autumn/cafe-seats.webp": {
+    "display": "/images/landscape-previews/11-display.webp",
+    "thumb": "/images/landscape-previews/11-thumb.webp"
+  },
+  "/images/london-autumn/daydream.webp": {
+    "display": "/images/landscape-previews/12-display.webp",
+    "thumb": "/images/landscape-previews/12-thumb.webp"
+  },
+  "/images/london-autumn/cafe-menu.webp": {
+    "display": "/images/landscape-previews/13-display.webp",
+    "thumb": "/images/landscape-previews/13-thumb.webp"
+  },
+  "/images/london-autumn/london-painting.webp": {
+    "display": "/images/landscape-previews/14-display.webp",
+    "thumb": "/images/landscape-previews/14-thumb.webp"
+  },
+  "/images/london-autumn/keepsake.webp": {
+    "display": "/images/landscape-previews/15-display.webp",
+    "thumb": "/images/landscape-previews/15-thumb.webp"
+  },
+  "/images/kyoto-snow/night.png": {
+    "display": "/images/landscape-previews/16-display.webp",
+    "thumb": "/images/landscape-previews/16-thumb.webp"
+  },
+  "/images/kyoto-snow/dusk.png": {
+    "display": "/images/landscape-previews/17-display.webp",
+    "thumb": "/images/landscape-previews/17-thumb.webp"
+  },
+  "/images/kyoto-snow/morning.png": {
+    "display": "/images/landscape-previews/18-display.webp",
+    "thumb": "/images/landscape-previews/18-thumb.webp"
+  },
+  "/images/kyoto-snow/interior.png": {
+    "display": "/images/landscape-previews/19-display.webp",
+    "thumb": "/images/landscape-previews/19-thumb.webp"
+  },
+  "/images/jacaranda-station/night.png": {
+    "display": "/images/landscape-previews/20-display.webp",
+    "thumb": "/images/landscape-previews/20-thumb.webp"
+  },
+  "/images/jacaranda-station/dusk.png": {
+    "display": "/images/landscape-previews/21-display.webp",
+    "thumb": "/images/landscape-previews/21-thumb.webp"
+  },
+  "/images/jacaranda-station/day.png": {
+    "display": "/images/landscape-previews/22-display.webp",
+    "thumb": "/images/landscape-previews/22-thumb.webp"
+  },
+  "/images/jacaranda-station/bench.png": {
+    "display": "/images/landscape-previews/23-display.webp",
+    "thumb": "/images/landscape-previews/23-thumb.webp"
+  },
+  "/images/jacaranda-station/ticket.png": {
+    "display": "/images/landscape-previews/24-display.webp",
+    "thumb": "/images/landscape-previews/24-thumb.webp"
+  },
+  "/images/quidditch/clear.png": {
+    "display": "/images/landscape-previews/25-display.webp",
+    "thumb": "/images/landscape-previews/25-thumb.webp"
+  },
+  "/images/quidditch/rain.png": {
+    "display": "/images/landscape-previews/26-display.webp",
+    "thumb": "/images/landscape-previews/26-thumb.webp"
+  },
+  "/images/quidditch/snow.png": {
+    "display": "/images/landscape-previews/27-display.webp",
+    "thumb": "/images/landscape-previews/27-thumb.webp"
+  },
+  "/images/sakura-cottage/night.png": {
+    "display": "/images/landscape-previews/28-display.webp",
+    "thumb": "/images/landscape-previews/28-thumb.webp"
+  },
+  "/images/sakura-cottage/dusk.png": {
+    "display": "/images/landscape-previews/29-display.webp",
+    "thumb": "/images/landscape-previews/29-thumb.webp"
+  },
+  "/images/sakura-cottage/morning.png": {
+    "display": "/images/landscape-previews/30-display.webp",
+    "thumb": "/images/landscape-previews/30-thumb.webp"
+  },
+  "/images/reverse-molter/specimen.png": {
+    "display": "/images/landscape-previews/31-display.webp",
+    "thumb": "/images/landscape-previews/31-thumb.webp"
+  },
+  "/images/reverse-molter/head.png": {
+    "display": "/images/landscape-previews/32-display.webp",
+    "thumb": "/images/landscape-previews/32-thumb.webp"
+  },
+  "/images/reverse-molter/base.png": {
+    "display": "/images/landscape-previews/33-display.webp",
+    "thumb": "/images/landscape-previews/33-thumb.webp"
+  },
+  "/images/reverse-molter/walking.png": {
+    "display": "/images/landscape-previews/34-display.webp",
+    "thumb": "/images/landscape-previews/34-thumb.webp"
+  }
+}

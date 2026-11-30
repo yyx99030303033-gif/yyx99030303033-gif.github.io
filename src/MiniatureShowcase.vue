@@ -1,5 +1,6 @@
 <script setup>
-import {ref,computed,onMounted,onUnmounted} from 'vue'
+import {ref,computed,onMounted,onUnmounted,nextTick} from 'vue'
+import landscapePreviews from './landscape-previews.json'
 import UiverseVideoLink from './UiverseVideoLink.vue'
 const props=defineProps({works:{type:Array,required:true}})
 const paused=ref(false),showcase=ref(null),inView=ref(false),selectionPulse=ref(0)
@@ -7,7 +8,10 @@ let rotationTimer,observer
 onMounted(()=>{observer=new IntersectionObserver(([entry])=>{inView.value=entry.isIntersecting},{threshold:.25});if(showcase.value)observer.observe(showcase.value);scheduleRotation()})
 onUnmounted(()=>{clearTimeout(rotationTimer);observer?.disconnect()})
 function scheduleRotation(){clearTimeout(rotationTimer);rotationTimer=setTimeout(()=>{if(!paused.value&&!document.hidden&&inView.value&&!dialog.value?.open)choose((active.value+1)%props.works.length);else scheduleRotation()},6000)}
-const previewSource=item=>source(item.images[0])
+const previewSource=item=>landscapePreviews[source(item.images[0])]?.thumb || source(item.images[0])
+const displaySource=img=>landscapePreviews[source(img)]?.display || source(img)
+const dialogOpen=ref(false)
+const openImage=async()=>{dialogOpen.value=true;await nextTick();dialog.value.showModal()}
 const active=ref(0),angle=ref(0),dialog=ref(null),direction=ref(1)
 const work=computed(()=>props.works[active.value])
 const image=computed(()=>work.value.images[angle.value])
@@ -24,14 +28,14 @@ const setAngle=i=>{if(i===angle.value)return;direction.value=i>angle.value?1:-1;
 const change=step=>{const n=work.value.images.length;if(n){direction.value=step>0?1:-1;angle.value=(angle.value+step+n)%n}}
 </script>
 <template>
-  <svg width="0" height="0" aria-hidden="true" class="water-filter-defs"><defs><filter id="landscape-liquid-waves" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="2" seed="7" result="noise"><animate attributeName="baseFrequency" values=".018 .045;.025 .032;.018 .045" dur="5s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <svg width="0" height="0" aria-hidden="true" class="water-filter-defs"><defs><filter id="landscape-liquid-waves" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="2" seed="7" result="noise"><animate v-if="inView" attributeName="baseFrequency" values=".018 .045;.025 .032;.018 .045" dur="5s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
   <div ref="showcase" class="miniature-showcase" :class="{'single-showcase':works.length===1}">
     <div class="miniature-main" @pointerenter="paused=true" @pointerleave="paused=false;scheduleRotation()" @focusin="paused=true" @focusout="paused=false;scheduleRotation()">
       <Transition name="scene-fade" mode="out-in"><div :key="active" class="miniature-scene" :class="{'has-image':image}">
         <div v-if="image" class="landscape-accordion" :style="{'--panels':work.images.length}" aria-label="景观画廊，悬停展开画面">
           <div v-for="(img,i) in work.images" :key="source(img)" class="landscape-panel" :class="{'is-open':angle===i}" @pointerenter="$event.pointerType==='mouse' && setAngle(i)">
-            <button class="landscape-select" :aria-expanded="angle===i" :aria-label="`展开${label(img,i)}`" @click="setAngle(i)" @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)"><img :src="source(img)" :alt="`${work.title} · ${label(img,i)}`" draggable="false"><span class="landscape-panel-caption"><b>{{String(i+1).padStart(2,'0')}}</b><span>{{label(img,i)}}</span></span></button>
-            <button v-if="angle===i" class="landscape-enlarge" @click="dialog.showModal()" :aria-label="`放大${label(img,i)}`">查看大图 ＋</button>
+            <button class="landscape-select" :aria-expanded="angle===i" :aria-label="`展开${label(img,i)}`" @click="setAngle(i)" @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)"><img :src="displaySource(img)" loading="lazy" decoding="async" :alt="`${work.title} · ${label(img,i)}`" draggable="false"><span class="landscape-panel-caption"><b>{{String(i+1).padStart(2,'0')}}</b><span>{{label(img,i)}}</span></span></button>
+            <button v-if="angle===i" class="landscape-enlarge" @click="openImage" :aria-label="`放大${label(img,i)}`">查看大图 ＋</button>
           </div>
         </div>
         <div v-else class="miniature-empty"><span class="miniature-index">{{String(active+1).padStart(2,'0')}}</span><div><small>MINIATURE LANDSCAPES</small><h3>{{work.title}}</h3><p>展示图片待补充</p></div></div>
@@ -41,7 +45,7 @@ const change=step=>{const n=work.value.images.length;if(n){direction.value=step>
 
     </div>
     <div v-if="works.length>1" class="miniature-picker"><div class="miniature-picker-heading"><span>THE COLLECTION</span><small>选择一个小世界 ↓</small></div><div class="miniature-previews"><button v-for="(item,i) in works" :key="i" :aria-pressed="active===i" @pointerenter="waterOrigin($event,i)" @pointerdown="waterOrigin($event,i)" @click="choose(i)"><div class="miniature-preview" :class="{'preview-chosen':active===i}"><Transition name="preview-dissolve"><img v-if="item.images.length" :key="previewSource(item,i)" :src="previewSource(item,i)" :alt="item.title" loading="lazy"></Transition><span v-if="!item.images.length" class="miniature-preview-empty"><b>{{String(i+1).padStart(2,'0')}}</b><small>图片待补充</small></span><span v-if="waterTarget===i" :key="waterPulse" class="preview-water" aria-hidden="true"><i class="water-fog"></i><i class="water-ring ring-one"></i><i class="water-ring ring-two"></i></span></div><span class="miniature-preview-name">{{item.title}}<small v-if="item.pending">待补充</small></span></button></div></div>
-    <dialog ref="dialog" class="gallery-dialog" @click="($event.target===dialog)&&dialog.close()" @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)"><div class="gallery-dialog-head"><span>{{work.title}}</span><button @click="dialog.close()">关闭 ×</button></div><div class="gallery-dialog-inner"><img v-if="image" :src="source(image)" :alt="work.title"></div></dialog>
+    <dialog ref="dialog" class="gallery-dialog" @close="dialogOpen=false" @click="($event.target===dialog)&&dialog.close()" @keydown.left.prevent="change(-1)" @keydown.right.prevent="change(1)"><div class="gallery-dialog-head"><span>{{work.title}}</span><button @click="dialog.close()">关闭 ×</button></div><div class="gallery-dialog-inner"><img v-if="dialogOpen && image" :src="source(image)" :alt="work.title"></div></dialog>
   </div>
 </template>
 <style scoped>
@@ -76,7 +80,7 @@ const change=step=>{const n=work.value.images.length;if(n){direction.value=step>
 
 .scene-external{font-size:14px}
 .miniature-preview{position:relative;transition:transform .28s,box-shadow .28s,border-color .28s}.miniature-preview>img{position:absolute;inset:0}.miniature-previews>button:hover .miniature-preview{transform:translateY(-4px);box-shadow:0 10px 24px #9165b02b}.miniature-previews>button:active .miniature-preview{transform:scale(.96);box-shadow:0 2px 8px #9165b025}.miniature-previews>button[aria-pressed=true] .miniature-preview{border-color:#ad7dc9;box-shadow:0 0 0 3px #b78cd331,0 7px 20px #966cb426}.miniature-selection{display:grid;place-items:center;top:8px;right:8px;width:25px;height:25px;border-radius:50%;background:#f7efffdf;color:#825398;opacity:.85;transition:transform .25s}.miniature-previews button:hover .miniature-selection{transform:rotate(45deg)}.preview-dissolve-enter-active,.preview-dissolve-leave-active{transition:opacity .8s}.preview-dissolve-enter-from,.preview-dissolve-leave-to{opacity:0}@media(prefers-reduced-motion:reduce){.miniature-preview,.preview-dissolve-enter-active,.preview-dissolve-leave-active{transition:none}}
-.miniature-showcase{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:34px;align-items:start}.miniature-previews{gap:15px 14px}.miniature-preview,.miniature-preview:has(>img){aspect-ratio:2.05}.miniature-preview-name{font-size:11px;margin-top:6px}.miniature-main{position:sticky;top:105px}.miniature-picker-heading small{font-size:9px}.preview-chosen{animation:collection-click .65s ease}.miniature-previews button[aria-pressed=true] .miniature-selection{background:#ac87c3;color:#fff}.miniature-previews button[aria-pressed=true] .miniature-preview-name{font-weight:600}@keyframes collection-click{0%{transform:scale(.96);box-shadow:0 0 0 0 #b28acd70}60%{box-shadow:0 0 0 6px #b28acd00}100%{transform:scale(1)}}@media(max-width:800px){.miniature-showcase{grid-template-columns:1fr}.miniature-main{position:static}.miniature-preview,.miniature-preview:has(>img){aspect-ratio:16/9}.miniature-previews{gap:18px 14px}}@media(prefers-reduced-motion:reduce){.preview-chosen{animation:none}}
+.miniature-showcase{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:34px;align-items:start}.miniature-previews{gap:15px 14px}.miniature-preview,.miniature-preview:has(>img){aspect-ratio:2.05}.miniature-preview-name{font-size:11px;margin-top:6px}.miniature-main{position:relative;top:auto;align-self:start}.miniature-picker-heading small{font-size:9px}.preview-chosen{animation:collection-click .65s ease}.miniature-previews button[aria-pressed=true] .miniature-selection{background:#ac87c3;color:#fff}.miniature-previews button[aria-pressed=true] .miniature-preview-name{font-weight:600}@keyframes collection-click{0%{transform:scale(.96);box-shadow:0 0 0 0 #b28acd70}60%{box-shadow:0 0 0 6px #b28acd00}100%{transform:scale(1)}}@media(max-width:800px){.miniature-showcase{grid-template-columns:1fr}.miniature-main{position:static}.miniature-preview,.miniature-preview:has(>img){aspect-ratio:16/9}.miniature-previews{gap:18px 14px}}@media(prefers-reduced-motion:reduce){.preview-chosen{animation:none}}
 /* Pointer and selection share a fresh effect layer, never a persistent filled animation. */
 .miniature-previews>button{position:relative;isolation:isolate;--water-x:50%;--water-y:45%}
 .miniature-preview{isolation:isolate}.preview-chosen{animation:none}
@@ -105,3 +109,4 @@ const change=step=>{const n=work.value.images.length;if(n){direction.value=step>
 .water-fog{animation-duration:1.65s;animation-timing-function:cubic-bezier(.12,.65,.22,1)}.water-ring{animation-duration:1.75s;animation-timing-function:cubic-bezier(.12,.65,.22,1)}.ring-two{animation-delay:.17s!important}
 .scene-video-context{display:block;font-size:10px;font-weight:400;letter-spacing:1px;color:#a384b5;margin:0 0 8px;padding-left:4px}.miniature-info .scene-external{margin-top:3px}@media(max-width:600px){.scene-video-context{font-size:9px;margin-bottom:7px}}
 </style>
+
